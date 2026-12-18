@@ -21,7 +21,10 @@ command -v rsync >/dev/null || die 'rsync bulunamadı / not found. Kurulum / ins
 
 archives=()
 for archive in "$source_dir"/*.zim; do
-  if [ -f "$archive" ] && [ ! -L "$archive" ]; then archives+=("$archive"); fi
+  if [ -f "$archive" ] && [ ! -L "$archive" ]; then
+    archives+=("$archive")
+    if [ -f "$archive.sha256" ] && [ ! -L "$archive.sha256" ]; then archives+=("$archive.sha256"); fi
+  fi
 done
 [ "${#archives[@]}" -gt 0 ] || die "Tamamlanmış ZIM bulunamadı / no complete ZIM files found: $source_dir"
 

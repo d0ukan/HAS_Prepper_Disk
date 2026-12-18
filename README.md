@@ -107,7 +107,7 @@ Install `rsync` with `sudo apt install rsync` and mount a separate backup disk w
 ./scripts/backup-content.sh /media/usb
 ```
 
-Completed `.zim` files go into `HAS-zims/` on the backup disk. Run the same command after an interruption to resume. Unchanged files are skipped and older archives with different filenames stay on the backup disk. Use a filesystem that supports large files, such as ext4 or exFAT.
+Completed `.zim` files go into `HAS-zims/` on the backup disk, with their `.zim.sha256` files, so `./scripts/verify-content.sh /media/usb/HAS-zims` checks the backup quickly. Run the same command after an interruption to resume. Unchanged files are skipped. Older versions are never deleted from the backup, so the disk fills up over time; delete the old ones in `HAS-zims/` yourself when needed. Use a filesystem that supports large files, such as ext4 or exFAT.
 
 ### Disk and power health
 
@@ -257,7 +257,7 @@ Pi'nin dahili Wi-Fi kartı sadece hotspot için kullanılıyor. Pi'nin geçici o
 ./scripts/backup-content.sh /media/usb
 ```
 
-Tamamlanmış `.zim` dosyaları yedek diskteki `HAS-zims/` klasörüne gider. İşlem kesilirse aynı komutla devam edebilirsin. Değişmeyen dosyalar atlanır, farklı dosya adına sahip eski arşivler yedek diskte kalır. Büyük dosyaları destekleyen ext4 veya exFAT gibi bir dosya sistemi kullan.
+Tamamlanmış `.zim` dosyaları `.zim.sha256` dosyalarıyla birlikte yedek diskteki `HAS-zims/` klasörüne gider, böylece `./scripts/verify-content.sh /media/usb/HAS-zims` yedeği hızlıca kontrol eder. İşlem kesilirse aynı komutla devam edebilirsin. Değişmeyen dosyalar atlanır. Eski sürümler yedekten hiç silinmez, disk zamanla dolar; gerektiğinde `HAS-zims/` içindeki eskileri kendin sil. Büyük dosyaları destekleyen ext4 veya exFAT gibi bir dosya sistemi kullan.
 
 ### Disk ve güç sağlığı
 
